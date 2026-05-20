@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://dy4sbghafuy2m"]
+
+[ext_resource type="Script" uid="uid://c0b0nmqmlblev" path="res://scripts/SpikePhysics.gd" id="1_spike"]
+[ext_resource type="Script" uid="uid://bdy0cgyqqtqr1" path="res://scripts/BattleTop.gd" id="2_top"]
+[ext_resource type="Script" uid="uid://ehbykt6dujuh" path="res://scripts/ArenaSetup.gd" id="3_arena"]
+
+[node name="SpikePhysics" type="Node2D"]
+script = ExtResource("1_spike")
+test_build = 1
+
+[node name="Arena" type="Node2D" parent="."]
+position = Vector2(240, 135)
+
+[node name="ArenaWall" type="StaticBody2D" parent="Arena"]
+script = ExtResource("3_arena")
+
+[node name="TopA" type="RigidBody2D" parent="."]
+position = Vector2(190, 135)
+gravity_scale = 0.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.4
+angular_damp = 0.05
+script = ExtResource("2_top")
+acorn_tint = Color(1, 0.85, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopA"]
+
+[node name="Visual" type="Node2D" parent="TopA"]
+
+[node name="TopB" type="RigidBody2D" parent="."]
+position = Vector2(290, 135)
+gravity_scale = 0.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.4
+angular_damp = 0.05
+script = ExtResource("2_top")
+acorn_tint = Color(0.6, 0.75, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopB"]
+
+[node name="Visual" type="Node2D" parent="TopB"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="LabelInfo" type="Label" parent="UI"]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 476.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 7
+text = "Spike 场景"

@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddfww3ui3n3yo"]
+
+[ext_resource type="Script" uid="uid://dojjqmfx4mlkj" path="res://scripts/InventoryScene.gd" id="1_inv"]
+[ext_resource type="Script" uid="uid://bu1it3fegtxhy" path="res://scripts/GridLines.gd" id="2_grid"]
+
+[node name="InventoryScene" type="Node2D"]
+script = ExtResource("1_inv")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Background" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12, 0.1, 0.08, 1)
+
+[node name="GridBorder" type="ColorRect" parent="UI"]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 146.0
+offset_bottom = 146.0
+color = Color(0.22, 0.18, 0.12, 1)
+
+[node name="GridContainer" type="Node2D" parent="UI"]
+position = Vector2(16, 16)
+
+[node name="GridLines" type="Node2D" parent="UI/GridContainer"]
+script = ExtResource("2_grid")
+
+[node name="ItemPalette" type="HBoxContainer" parent="UI"]
+offset_left = 4.0
+offset_top = 152.0
+offset_right = 476.0
+offset_bottom = 175.0
+
+[node name="LabelHint" type="Label" parent="UI"]
+offset_left = 4.0
+offset_top = 178.0
+offset_right = 476.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 8
+text = "请先放置坚果核心"
+
+[node name="BtnBattle" type="Button" parent="UI"]
+offset_left = 380.0
+offset_top = 152.0
+offset_right = 476.0
+offset_bottom = 175.0
+theme_override_font_sizes/font_size = 8
+disabled = true
+text = "进入战斗 →"

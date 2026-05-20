@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ItemResource.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "dumbbell"
+display_name = "配重哑铃"
+mass = 20.0
+durability = 100
+layout = [[1, 1], [1, 1]]
+color = Color(0.4, 0.4, 0.5, 1.0)
+is_core = false

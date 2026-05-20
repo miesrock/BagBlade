@@ -1,0 +1,91 @@
+[gd_scene load_steps=4 format=3 uid="uid://d13ywv8g3i1m3"]
+
+[ext_resource type="Script" uid="uid://of44tu3tmxj1" path="res://scripts/BattleScene.gd" id="1_battle"]
+[ext_resource type="Script" uid="uid://bdy0cgyqqtqr1" path="res://scripts/BattleTop.gd" id="2_top"]
+[ext_resource type="Script" uid="uid://ehbykt6dujuh" path="res://scripts/ArenaSetup.gd" id="3_arena"]
+
+[node name="BattleScene" type="Node2D"]
+script = ExtResource("1_battle")
+
+[node name="Arena" type="Node2D" parent="."]
+position = Vector2(240, 135)
+
+[node name="ArenaWall" type="StaticBody2D" parent="Arena"]
+script = ExtResource("3_arena")
+
+[node name="ArenaVisual" type="Node2D" parent="Arena"]
+
+[node name="PlayerTop" type="RigidBody2D" parent="."]
+position = Vector2(180, 135)
+gravity_scale = 0.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.2
+script = ExtResource("2_top")
+acorn_tint = Color(1, 0.85, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerTop"]
+
+[node name="Visual" type="Node2D" parent="PlayerTop"]
+
+[node name="AITop" type="RigidBody2D" parent="."]
+position = Vector2(300, 135)
+gravity_scale = 0.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.2
+script = ExtResource("2_top")
+acorn_tint = Color(0.6, 0.75, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AITop"]
+
+[node name="Visual" type="Node2D" parent="AITop"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="PlayerHPBar" type="ProgressBar" parent="UI"]
+offset_left = 20.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 8
+value = 100.0
+
+[node name="AIHPBar" type="ProgressBar" parent="UI"]
+offset_left = 300.0
+offset_top = 8.0
+offset_right = 460.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 8
+value = 100.0
+
+[node name="ResultPanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 160.0
+offset_top = 90.0
+offset_right = 320.0
+offset_bottom = 180.0
+
+[node name="Label" type="Label" parent="UI/ResultPanel"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+theme_override_font_sizes/font_size = 12
+text = "结果"
+horizontal_alignment = 1
+
+[node name="BtnRetry" type="Button" parent="UI/ResultPanel"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 55.0
+offset_right = 115.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 8
+text = "返回整备"

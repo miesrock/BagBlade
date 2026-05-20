@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ItemResource.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "cactus_spike"
+display_name = "仙人掌刺"
+mass = 2.0
+durability = 30
+layout = [[1]]
+color = Color(0.2, 0.75, 0.2, 1.0)
+is_core = false
